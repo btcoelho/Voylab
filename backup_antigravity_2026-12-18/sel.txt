@@ -1,0 +1,87 @@
+1637 1685 A imp 3 sol 4 open German / French | Hessen-Darmstadt: 'Geheimalphabet und Personenverschlüsselung' in letters of Lan | HStA Darmstadt, D 4 Nr. 376/4
+2950 1438 A imp 4 sol 3 open Italian | Guidantonio da Montefeltro, count of Urbino, to Cosimo de' Medici, 29 May [1438] | ASF, Mediceo avanti il Principato, filza XI, 
+4938 1771 B imp 3 sol 4 open Polish, from surrounding clear text and recognizable fragments within the cipher | Antoni Piasecki to Teodor Wessel, grouped-letter cipher of 13 March 1771 | Archiwum Państwowe w Łodzi, Archiwum rodziny 
+4939 1771 B imp 3 sol 4 open Polish, from surrounding clear text and recognizable fragments within the cipher | Antoni Piasecki to Teodor Wessel, grouped-letter cipher of 19 March 1771 | Archiwum Państwowe w Łodzi, Archiwum rodziny 
+4980 1771 B imp 3 sol 4 open Polish | Antoni Pierzchała Piasecki to Teodor Wessel, 27 April 1771 cipher dispatch | Archiwum Państwowe w Łodzi, Archiwum rodziny 
+1446 1885 A imp 3 sol 3 open Spanish | Bernardo Reyes → Porfirio Díaz, cipher letters from Monterrey left "sin traducci | CEHM-Carso, Fondo DLI (Archivo del General Be
+1903 1710 B imp 3 sol 3 open Hungarian (assumed) | Janos Pongracz to Sandor Karolyi: letter with cipher (MNL OL P 396 no. 9027) | MNL OL P 396, 1. sorozat, no. 9027
+3761 1566 B imp 3 sol 3 open Irish context | Cipher notes in the Baile Órlaith law-school manuscript | Royal Irish Academy, MS 1243 (23 Q 6), pp. 45
+4197 1480 B imp 3 sol 3 open Undetermined | Two unresolved cipher strings in the Urbino cipher-table manuscript | BAV, Urb. lat. 948, f. 101v, lines 1–2
+4646 1864 B imp 3 sol 3 open Polish and French surrounding text | Two residual cipher passages in Michał Mrozowicki’s Danubian copybook | Zakład Narodowy im. Ossolińskich, Rkps 17909/
+5303 1866 B imp 3 sol 3 open Spanish with a numerical cipher | Trinidad cipher telegram no. 31 to Cuba’s superior civil governor | Eugenio de Quesada, The Creation of Telegraph
+5318 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 27 from Manzanillo, 2 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 6–
+5319 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 30 from Manzanillo, 2 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 9–
+5320 1897 B imp 3 sol 3 open Spanish with numerical cipher | Campos cipher telegram no. 5 from Manzanillo, 3 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 11
+5321 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 38 from Manzanillo, 5 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 17
+5322 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 2 from Ciego, 7 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 20
+5323 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Bosch cipher telegram on the Hernández and Rey brigades from Manzanillo, | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 27
+5324 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Bosch cipher telegram no. 18 from Manzanillo, 14 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 34
+5325 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Toral cipher telegram about Sandoval’s Baracoa forces from Santiago de C | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 1–
+5326 1897 B imp 3 sol 3 open Spanish with numerical cipher | Denis cipher telegram no. 46 from Santiago de Cuba, 5 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 6,
+5328 1897 B imp 3 sol 3 open Spanish with numerical cipher | Campos cipher telegram no. 4 from Manzanillo, 17 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 39
+5329 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 1 from Manzanillo, 18 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 40
+5330 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 14 from Manzanillo, 20 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 44
+5331 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 15 from Manzanillo, 20 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 47
+5332 1897 B imp 3 sol 3 open Spanish with numerical cipher | Campos cipher telegram no. 18 from Manzanillo, 22 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 54
+5333 1897 B imp 3 sol 3 open Spanish with numerical cipher | Campos cipher telegram no. 35 from Manzanillo, 25 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 59
+5334 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 1 from Manzanillo, 25 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 61
+5335 1897 B imp 3 sol 3 open Spanish with numerical cipher | Campos cipher telegram no. 2 from Manzanillo, 26 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 66
+5336 1897 B imp 3 sol 3 open Spanish with numerical cipher | Gandullo cipher telegram no. 3 from Manzanillo, 28 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 72
+5337 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 3 from Sancti Spíritus, 10 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 86
+5338 1897 B imp 3 sol 3 open Spanish with numerical cipher | Antonio Cano cipher telegram no. 39 from Trinidad, 14 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 90
+5339 1897 B imp 3 sol 3 open Spanish with numerical cipher | Antonio Cano cipher telegram no. 27 from Trinidad, 16 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 91
+5340 1897 B imp 3 sol 3 open Spanish with numerical cipher | Antonio Cano cipher telegram no. 2 from Trinidad, 18 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 92
+5341 1897 B imp 3 sol 3 open Spanish with numerical cipher | López Amor cipher telegram no. 24 from Sancti Spíritus, 2 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 93
+5342 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 36 from Sancti Spíritus, 9 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 10
+5343 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Linares cipher telegram no. 37 from Santiago de Cuba, 24 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 46
+5344 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Toral cipher telegram no. 34 from Santiago de Cuba, 25 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 47
+5345 1897 B imp 3 sol 3 open Spanish with numerical cipher | Denis cipher telegram no. 81 from Santiago de Cuba, 25 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 49
+5346 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Toral cipher telegram on Sandoval’s return from Santiago de Cuba, 26 Jan | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 50
+5347 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Linares cipher telegram no. 77 from Santiago de Cuba, 26 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 54
+5350 1839 B imp 3 sol 3 open Spanish with a numerical cipher | Leopoldo O’Donnell cipher letter to Espartero, 21 October 1839, long report on C | AHN DIVERSOS-COLECCIONES,195,N.51, PARES 4180
+5351 1839 B imp 3 sol 3 open Spanish with a numerical cipher | Leopoldo O’Donnell cipher letter to Espartero, 21 October 1839, morning report a | AHN DIVERSOS-COLECCIONES,195,N.51, PARES 4180
+5352 1839 B imp 3 sol 3 open Spanish with a numerical cipher | Leopoldo O’Donnell cipher letter to Espartero, 22 October 1839, reply on enemy m | AHN DIVERSOS-COLECCIONES,195,N.51, PARES 4180
+5393 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 38 from Sancti Spíritus, 25 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 11
+5394 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 10 from Sancti Spíritus, 29 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 13
+5395 1897 B imp 3 sol 3 open Spanish with numerical cipher | Pin cipher telegram no. 8 from Cienfuegos, 7 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 76
+5396 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Bazán cipher telegram no. 23 from Ciego de Ávila, 2 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 13
+5397 1897 B imp 3 sol 3 open Spanish with numerical cipher | Pin cipher telegram no. 34 from Cienfuegos, 11 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 89
+5399 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 17 from Sancti Spíritus, 21 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 11
+5400 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram on form 116 from Sancti Spíritus, 22 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 11
+5401 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 8 from Sancti Spíritus, 29 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 12
+5402 1897 B imp 3 sol 3 open Spanish with numerical cipher | Pin cipher telegram no. 3 from Cienfuegos, 6 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 71
+5403 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Bazán cipher telegram no. 2 from Ciego de Ávila, received 1 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 13
+5404 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luque cipher telegram no. 3 from Ciego de Ávila, received 1 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 13
+5405 1897 B imp 3 sol 3 open Spanish with numerical cipher | Pin cipher telegram no. 33 from Cienfuegos, 12 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 97
+5408 1897 B imp 3 sol 3 open Spanish with numerical cipher | Pin cipher telegram no. 1 from Cienfuegos, 17 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 11
+5409 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 49 from Havana, 2 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 15
+5411 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 37 from Havana, 2 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 17
+5412 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 14 from Havana, 6 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 19
+5413 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Luis Prats cipher telegram no. 13 from Cienfuegos, 26 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 13
+5414 1897 B imp 3 sol 3 open Spanish with numerical cipher | Manuel López Gamundi cipher telegram no. 3 from Havana, 28 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 13
+5415 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 64 from Havana, 8 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 14
+5416 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 71 from Havana, 25 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 15
+5417 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada through the Infantry Subinspection cipher telegram no. 9 from Ha | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 16
+5419 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 10 from Havana, 7 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 18
+5420 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 1 from Havana, 7 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 18
+5421 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 24 from Havana, 8 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 18
+5422 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 43 from Havana, 25 January 1897 | AHNOB TORENO,C.7,D.2, PARES 4036122, forms 19
+5423 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 34 from Havana, 7 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 23
+5424 1897 B imp 3 sol 3 open Spanish with numerical cipher | Cuban Intendant of Finance cipher telegram no. 8 from Havana, 8 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 23
+5425 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 44 from Havana, 9 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 24
+5426 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 28 from Havana, 12 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 26
+5427 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 17 from Havana, 12 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 27
+5428 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 6 from Havana, 3 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 29
+5429 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 4 from Havana, 10 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 29
+5430 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 32 from Havana, 14 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 30
+5431 1897 B imp 3 sol 3 open Spanish with numerical cipher | López Gamundi (surname visible on continuation) cipher telegram no. 28 from Hava | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 30
+5432 1897 B imp 3 sol 3 open Spanish with numerical cipher | Valeriano Weyler cipher telegram no. 8 from Havana, 18 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 31
+5433 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 7 from Havana, 20 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 31
+5434 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 36 from Havana, 25 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 31
+5435 1897 B imp 3 sol 3 open Spanish with numerical cipher | General Ahumada cipher telegram no. 17 from Havana, 26 January 1897 | AHNOB TORENO,C.7,D.1, PARES 4036120, forms 32
+5872 1678 B imp 3 sol 3 open Swedish | Göran Sperling to Charles XI from Malmö, 13 November 1678, with numerical cipher | Riksarkivet, Kollegiers m fl, landshövdingars
+5873 1678 B imp 3 sol 3 open Swedish | Göran Sperling to Charles XI from Malmö, 27 December 1678, with numerical cipher | Riksarkivet, Kollegiers m fl, landshövdingars
+5891 1679 B imp 3 sol 3 open Swedish | Göran Sperling to Charles XI from Malmö, 29 March 1679, with numerical cipher | Riksarkivet, Kollegiers m fl, landshövdingars
+5973 1679 B imp 3 sol 3 open Swedish | Göran Sperling to Charles XI from Malmö, 25 May 1679, with numerical cipher | Riksarkivet, Kollegiers m fl, landshövdingars
+5974 1679 B imp 3 sol 3 open Swedish | Göran Sperling to Charles XI from Malmö, 1 June 1679, with numerical cipher | Riksarkivet, Kollegiers m fl, landshövdingars
+6184 1645 B imp 3 sol 3 open Spanish with alphanumeric cipher | Antonio Ronquillo’s cipher letter to Diego de Saavedra Fajardo, 15 November 1645 | AHNOB, FRIAS,C.28,D.1, PARES 3964726, frames 
