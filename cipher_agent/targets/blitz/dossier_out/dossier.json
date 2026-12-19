@@ -1,0 +1,49 @@
+{
+  "slug": "blitz",
+  "title": "Blitz Ciphers (p7 + p8) — 19th-century European encrypted booklet",
+  "language": "en/de/fr/it/la",
+  "cipher_type": "homo",
+  "segments_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/016036d6-36f8-4dc1-8e1f-18dc7a4d31d5/scratch/cipher_agent/targets/blitz/segments.txt",
+  "readiness": {
+    "N": 629,
+    "T": 56,
+    "N_over_T": 11.23,
+    "firm_codes": 0,
+    "soft_codes": 0,
+    "firm_cov_pct": 0.0,
+    "total_cov_pct": 0.0,
+    "contradictions": 0,
+    "verdict": "READY_BLIND",
+    "threshold_rule": "0% cribs needed (N/T >= 10 homophonic)"
+  },
+  "contradictions": {},
+  "facts": [
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Blitz Ciphers (pp. 7–8): caderno cifrado histórico europeu sem solução aceite (matthewdgreen/cipher_benchmark, status='unsolved', partial_solution_evidence='none').",
+      "tier": "A1",
+      "source": "https://github.com/matthewdgreen/cipher_benchmark",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Perfil estatístico: N=628, T=55, N/T=11.42, IC1=0.03215, IC2=1.55x shuffled, 2.08% duplos adjacentes, 5-grama repetido (. z * k E).",
+      "tier": "A1",
+      "source": "cipher_agent profile",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "failed_searches": [
+    {
+      "query": "cipher_benchmark unsolved manifest (blitz_cipher_p7, blitz_cipher_p8)",
+      "source": "matthewdgreen/cipher_benchmark (2026)",
+      "reason": "Sem solução aceite; língua desconhecida (candidato homofónico / nulos / polialfabético).",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "gaps": []
+}

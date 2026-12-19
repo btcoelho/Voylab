@@ -1,0 +1,8 @@
+=== CIPHER_AGENT SOLVE mode=homo N=1151 T=159 mdl_pen=0.00 pt=true w_mono=0.00 ===
+REAL: E=-1240.5 | mean_5g=-3.9418 | cpt=1.000 | lex_cov=0.0% | top25_3of4=1/25
+SHUF: E=-1233.9 | mean_5g=-3.9497 | cpt=1.000 | lex_cov=0.0% | top25_3of4=2/25
+DELTA_E: -6.6
+Top 15 key: 92=t 128=a 12=i 29=m 15=a 20=o 10=r 76=e 68=e 102=e 03=e 05=l 08b=a 93=t 71=n
+Consensus key (3of4): 68=e
+seg[0]: cretisntviotcdrnstgulvwdkeawvasenflrounhoratbuiltesslersnliarwahincrxavyrjseraveiytlzebfrbatuulfenpostartesereowhevultwdbpbsloyieqiguobxricleohqlawsewoownuhmlat
+seg[1]: mrasorbtsiagtzenrlatthikinthrenalaganddisseraaddletmdeswhoringnvedatdidpulchhayehahsirosttacophagieedeiratrcleiiextdlmpklyonengateweptarridetrateethmagtrksettmo

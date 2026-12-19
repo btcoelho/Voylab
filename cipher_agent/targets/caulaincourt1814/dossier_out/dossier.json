@@ -1,0 +1,952 @@
+{
+  "slug": "caulaincourt1814",
+  "title": "Caulaincourt → Napoleão (Châtillon, 25 Fev 1814, n.º 131)",
+  "language": "fr",
+  "cipher_type": "nomenclator_2part",
+  "segments_path": "targets/caulaincourt1814/segments_n131.txt",
+  "readiness": {
+    "N": 511,
+    "T": 264,
+    "N_over_T": 1.94,
+    "firm_codes": 84,
+    "soft_codes": 17,
+    "firm_cov_pct": 41.1,
+    "total_cov_pct": 49.3,
+    "contradictions": 0,
+    "verdict": "BLOCKED_UNDERDETERMINED",
+    "threshold_rule": "65-75% occurrences (N/T < 5 dense nomenclator)"
+  },
+  "contradictions": {},
+  "facts": [
+    {
+      "kind": "key_entry",
+      "code": "775",
+      "value": "gre",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "200",
+      "value": "n",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "800",
+      "value": "a",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "943",
+      "value": "n",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "16",
+      "value": "la",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "18",
+      "value": "et",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "730",
+      "value": "d",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "744",
+      "value": "il",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "759",
+      "value": "mo",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "781",
+      "value": "re",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "817",
+      "value": "y",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "453",
+      "value": "autriche",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "621",
+      "value": "iat",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "758",
+      "value": "on",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "904",
+      "value": "une",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1094",
+      "value": "qui",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1147",
+      "value": "de",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "30",
+      "value": "avoir",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "150",
+      "value": "t",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "264",
+      "value": "que",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "319",
+      "value": "a",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "454",
+      "value": "lui",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "494",
+      "value": "contre",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "539",
+      "value": "re",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "574",
+      "value": "de",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "718",
+      "value": "se",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "751",
+      "value": "j",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "774",
+      "value": "nulle",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "886",
+      "value": "del",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "930",
+      "value": "c",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "967",
+      "value": "va",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1041",
+      "value": "s",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "45",
+      "value": "du",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "56",
+      "value": "fait",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "66",
+      "value": "au",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "89",
+      "value": "la",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "245",
+      "value": "ce",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "307",
+      "value": "le",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "459",
+      "value": "plus",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "478",
+      "value": "te",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "501",
+      "value": "ce",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "669",
+      "value": "que",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "710",
+      "value": "croire",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "835",
+      "value": "t",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "877",
+      "value": "l",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1021",
+      "value": "pas",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1064",
+      "value": "heures",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1102",
+      "value": "ti",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1123",
+      "value": "ans",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1191",
+      "value": "que",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1200",
+      "value": "is",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "13",
+      "value": "nt",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "116",
+      "value": "e",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "154",
+      "value": "toit",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "284",
+      "value": "de",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "344",
+      "value": "cette",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "365",
+      "value": "d",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "366",
+      "value": "la",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "376",
+      "value": "pour",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "386",
+      "value": "pour",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "525",
+      "value": "pre",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "537",
+      "value": "ca",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "609",
+      "value": "aprs",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "735",
+      "value": "ai",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "747",
+      "value": "rait",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "769",
+      "value": "des",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "778",
+      "value": "ble",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "798",
+      "value": "par",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "811",
+      "value": "courrier",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "845",
+      "value": "de",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "894",
+      "value": "si",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "911",
+      "value": "dans",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "916",
+      "value": "lu",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "929",
+      "value": "plnipote",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "952",
+      "value": "bas",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "953",
+      "value": "ces",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "959",
+      "value": "sa",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "996",
+      "value": "dit",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1048",
+      "value": "rien",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1049",
+      "value": "de",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1062",
+      "value": "mouvement",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1065",
+      "value": "les",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1122",
+      "value": "ent",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1152",
+      "value": "ai",
+      "tier": "A1",
+      "source": "key_frozen_v2.tsv (n130/n170-171)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "988",
+      "value": "cha",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "28",
+      "value": "u",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "555",
+      "value": "nt",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "483",
+      "value": "lon",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1083",
+      "value": "ma",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "242",
+      "value": "arri",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "120",
+      "value": "a",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "642",
+      "value": "infanterie",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "678",
+      "value": "aucun",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "524",
+      "value": "an",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1161",
+      "value": "la",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "826",
+      "value": "co",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "645",
+      "value": "de",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "170",
+      "value": "a",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1089",
+      "value": "de",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "1009",
+      "value": "au",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "key_entry",
+      "code": "140",
+      "value": "on",
+      "tier": "C",
+      "source": "n131_overlay_hypotheses_QUARANTINED.md",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "failed_searches": [
+    {
+      "query": "\"AF/IV/1676\" Caulaincourt",
+      "source": "FranceArchives / SIV",
+      "reason": "Maço não digitalizado online",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "query": "\"Caulaincourt\" \"25 février 1814\" \"Châtillon\"",
+      "source": "Gallica / Archive.org",
+      "reason": "Sem edição impressa da carta n.º 131",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "Fotografar cartas irmãs decifradas no mesmo maço",
+      "archive_target": "AN AF/IV/1676 nos. 132, 128-129, 125-126",
+      "impact": "Subir cobertura de 41.1% para >=65% e desbloquear os 47 códigos exclusivos de n131"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Glossed cipher name groups, Colbert 427 (Michael Brackx, issue #82, 22 Oct 2026; read at 2000 px, x5).
+# Group 1, f. 325v ll. 6-7, context 'les Ambassadeurs de vostre Ma^te et [cipher] pour sonder', glossed 'et Messieurs / de [S/Z]ur[ich]':
+7  C  A@ X  M  Z  6  9  TRI  L  q+ A@ 6  /  OM  M  z  Yx
+# one sign per letter: m e s s i e u r s d e s u r i c h
+# Group 2, f. 326r l. 21, context '[cipher] digne attendons', glossed 'de monsieur de [?]' (second line unread even at 7654 px: S... or B...):
+4 C  <  ///  T  9  X  M  Z  10  ∴ o  V  A@  6^  OM  C  &  SQ
+# 25 Oct 2026 (Brackx, issue #82): the gloss reads "de monsieur de / [?Sury]" at full resolution with raised contrast; X M Z = s i e, A@ 6^ OM = s u r.

@@ -1,0 +1,14 @@
+# Layered historical nomenclator dictionary extracted from recovered .tsv keys
+letter
+syllable
+null
+space
+word
+mons
+subito
+cardinale
+abbate
+card
+ruffo
+conte
+ferrara

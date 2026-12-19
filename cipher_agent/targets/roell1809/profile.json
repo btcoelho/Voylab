@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "target": "roell1809",
+  "title": "W. F. Röell (?) to F. G. van Dedem, 9 Feb 1809 (NA 1.02.04 legatie Turkije inv. 804; DECODE R1469, R1470)",
+  "documents": [
+    {
+      "id": "R1469",
+      "shelfmark": "Nationaal Archief 1.02.04 legatie Turkije, inv. 804; DECODE R1469",
+      "date": "9 Feb 1809",
+      "year": 1809,
+      "country": "Kingdom of Holland",
+      "route": "Amsterdam -> Constantinople",
+      "language": "unknown",
+      "pages": 7,
+      "cleartext_in_document": "none",
+      "plaintext": {
+        "location": [
+          "none"
+        ],
+        "source": "No decipherment on the images."
+      },
+      "length": {
+        "tokens": 1297,
+        "distinct": 622,
+        "unit": "code groups",
+        "measured": true,
+        "file": "R1469_groups.txt"
+      },
+      "transcription": {
+        "by": "DECODE",
+        "source": "DECODE manual transcription (SofPe, 2 Feb 2020), parsed by parse.py",
+        "image_quality": "good",
+        "notes": "Trailing marks on some groups not transcribed."
+      }
+    },
+    {
+      "id": "R1470",
+      "shelfmark": "Nationaal Archief 1.02.04 legatie Turkije, inv. 804; DECODE R1470",
+      "date": "unknown",
+      "year": 1809,
+      "country": "Kingdom of Holland",
+      "route": "Amsterdam -> Constantinople",
+      "language": "unknown",
+      "pages": 6,
+      "cleartext_in_document": "none",
+      "plaintext": {
+        "location": [
+          "none"
+        ],
+        "source": "No decipherment on the images."
+      },
+      "length": {
+        "tokens": 1288,
+        "distinct": 707,
+        "unit": "code groups",
+        "measured": true,
+        "file": "R1470_groups.txt"
+      },
+      "transcription": {
+        "by": "DECODE",
+        "source": "DECODE manual transcription (SofPe, 2 Feb 2020), parsed by parse.py",
+        "image_quality": "good",
+        "notes": "Trailing marks on some groups not transcribed."
+      }
+    }
+  ],
+  "system": {
+    "types": [
+      "code"
+    ],
+    "summary": "Numerical code to about 3,300, groups separated by dots, heavily homophonic (no group above ~1%), not alphabetical; some groups carry a trailing mark.",
+    "symbol_kind": "digits",
+    "distinct_symbols": 931,
+    "diacritics": {
+      "used": "unknown"
+    },
+    "homophones": {
+      "used": true
+    },
+    "nomenclator": {
+      "present": "unknown",
+      "entries": "unknown",
+      "kinds": [
+        "unknown"
+      ],
+      "unread_groups": 2585
+    },
+    "nulls": "unknown",
+    "key_order": "unknown",
+    "word_division": "separator symbol",
+    "doubled_letters": "unknown",
+    "sibling_key": "unknown",
+    "notes": "Not the Dedem 1788-93 code (overlap at chance), nor the Spaen 1808 or Fagel 1804 codes."
+  },
+  "conditions": {
+    "prior_solution": {
+      "exists": "no",
+      "where": "None found: DECODE, Colenbrander Gedenkstukken V, NA 2.21.008.78 inventory.",
+      "found": "not found",
+      "used": false
+    },
+    "inputs": [
+      "images",
+      "transcription"
+    ],
+    "attack": "ciphertext-only",
+    "human_role": "Posed the target from the catalogue; DECODE account cookie.",
+    "tools": [
+      "DECODE authenticated image server",
+      "python",
+      "web search"
+    ],
+    "models": [
+      "claude-opus-5"
+    ],
+    "sessions": 1,
+    "first_date": "2026-09-21",
+    "last_date": "2026-09-21"
+  },
+  "solution": [
+    {
+      "date": "2026-09-21",
+      "kind": "access",
+      "what": "Fetched both DECODE records, 13 images and the two 2020 transcriptions.",
+      "result": "worked"
+    },
+    {
+      "date": "2026-09-21",
+      "kind": "reading",
+      "what": "Checked all 13 pages for interlinear, margin or separate decipherment.",
+      "result": "failed"
+    },
+    {
+      "date": "2026-09-21",
+      "kind": "statistics",
+      "technique": [
+        "frequency analysis"
+      ],
+      "what": "Parsed 2,585 groups (931 distinct, to ~3,300); top group ~1%: heavily homophonic, frequent groups spread, not one-part.",
+      "result": "worked"
+    },
+    {
+      "date": "2026-09-21",
+      "kind": "sibling key",
+      "what": "Compared group vocabulary with the Dedem 1788-93 cribs R1947, R2053, R2121, R2122: overlap 30-33% vs 28% chance.",
+      "result": "failed"
+    },
+    {
+      "date": "2026-09-21",
+      "kind": "literature search",
+      "what": "DECODE key records, Colenbrander Gedenkstukken V, NA 2.21.008.78 (Röell papers) inventory: no key or decipherment.",
+      "result": "failed"
+    },
+    {
+      "date": "2026-09-21",
+      "kind": "literature search",
+      "what": "Found DECODE's archive number wrong (1.02.04 = Portugal); Turkish legation is NA 1.02.20. Checked its online scans: inv. 804 (1785-93 SG copies), 988 (Röell to Testa 1809-10, clear Dutch, no 9 Feb despatch), 990 (Dedem to Testa, clear French), 980 (Testa to Dedem copies, clear).",
+      "result": "failed"
+    },
+    {
+      "date": "2026-09-21",
+      "kind": "hypothesis",
+      "technique": [
+        "key-structure hypothesis"
+      ],
+      "what": "French and 'Monsieur' fit Van Dedem to chargé Testa rather than Röell; no clear counterpart found.",
+      "result": "unknown"
+    },
+    {
+      "date": "2026-10-23",
+      "kind": "literature search",
+      "what": "Nationaal Archief EAD search located S.E. Croiset's cipher-office papers, NA 2.21.045 (familie Croiset) A.7.b, 1789-1810: inv. 18 correspondence with Dutch envoys on setting cipher codes, with cipher letters and code tables; inv. 21 cipher codes with notes and instructions to envoys; inv. 22 letter from W.F. Roell. All PHYSICAL, not scanned.",
+      "result": "unknown"
+    }
+  ],
+  "outcome": {
+    "method": "not solved",
+    "method_basis": "No key, decipherment or crib was found for the heavily homophonic code of R1469/R1470 (DECODE, Colenbrander, NA archives checked); group statistics and comparison with the Dedem 1788 code ruled out the known routes.",
+    "contribution": [
+      "catalogue correction"
+    ],
+    "class": "not read",
+    "fraction_read": 0,
+    "grades": {
+      "H": 0,
+      "C": 0,
+      "M": 0,
+      "I": 0
+    },
+    "verification": [
+      "none"
+    ],
+    "notes": "Closed from the evidence; needs the codebook or a crib."
+  }
+}

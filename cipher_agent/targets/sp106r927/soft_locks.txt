@@ -1,0 +1,1 @@
+A*1=v,A*2=q,A1=n,A2=u,B*1=i,B*2=g,B1=a,B2=g,C*2=q,C2=q,C3=l,D*1=o,D*2=r,D1=o,D2=t,E*1=e,E*2=i,E*3=p,E1=e,E2=i,E3=p,F*1=l,F*2=s,F*3=l,F1=c,F3=l,G1=m,G2=y,H*2=s,H1=b,H2=s,H3=z,I*2=s,I1=d,I2=r,I3=r,K1=c,K2=h,K3=e,X2=s,X3=e

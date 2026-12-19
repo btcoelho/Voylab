@@ -1,0 +1,49 @@
+{
+  "slug": "lawrence_library",
+  "title": "Lawrence Public Library Cryptogram (p1 + p2, 2019) — Kansas, USA",
+  "language": "en",
+  "cipher_type": "homo",
+  "segments_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/016036d6-36f8-4dc1-8e1f-18dc7a4d31d5/scratch/cipher_agent/targets/lawrence_library/segments.txt",
+  "readiness": {
+    "N": 846,
+    "T": 33,
+    "N_over_T": 25.64,
+    "firm_codes": 0,
+    "soft_codes": 0,
+    "firm_cov_pct": 0.0,
+    "total_cov_pct": 0.0,
+    "contradictions": 0,
+    "verdict": "READY_BLIND",
+    "threshold_rule": "0% cribs needed (N/T >= 10 homophonic)"
+  },
+  "contradictions": {},
+  "facts": [
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Criptograma não decifrado encontrado em 2019 dentro de um exemplar de 'Assassin's Apprentice' (Robin Hobb) na Lawrence Public Library (Kansas), reportado por Kate Ray no Cipherbrain (Klaus Schmeh).",
+      "tier": "A1",
+      "source": "https://scienceblogs.de/klausis-krypto-kolumne/2019/04/19/an-unsolved-crypto-mystery-from-a-kansas-library/",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Transcrição canónica validada contra os exemplos não resolvidos do AZdecrypt (matthewdgreen/cipher_benchmark, status='unsolved', partial_solution_evidence='none').",
+      "tier": "A1",
+      "source": "https://github.com/matthewdgreen/cipher_benchmark",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "failed_searches": [
+    {
+      "query": "Cipherbrain / AZdecrypt / cipher_benchmark unsolved manifest",
+      "source": "matthewdgreen/cipher_benchmark (2026)",
+      "reason": "Sem solução aceite (hipóteses: substituição monoalfabética, cifra de livro ou mnemónica de iniciais).",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "gaps": []
+}

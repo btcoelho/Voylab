@@ -1,0 +1,167 @@
+[
+ {
+  "target": "capponi1486",
+  "lang": "it",
+  "seed": 1,
+  "N": 881,
+  "T": 30,
+  "NT": 29.4,
+  "acc_tok": 0.977,
+  "acc_type": 0.833,
+  "real": "REAL: E=-65.8 | mean_5g=-2.7021 | cpt=1.000 | lex_cov=0.0% |"
+ },
+ {
+  "target": "capponi1486",
+  "lang": "it",
+  "seed": 2,
+  "N": 881,
+  "T": 30,
+  "NT": 29.4,
+  "acc_tok": 0.977,
+  "acc_type": 0.833,
+  "real": "REAL: E=-65.8 | mean_5g=-2.7021 | cpt=1.000 | lex_cov=0.0% |"
+ },
+ {
+  "target": "capponi1486",
+  "lang": "it",
+  "seed": 3,
+  "N": 881,
+  "T": 30,
+  "NT": 29.4,
+  "acc_tok": 0.977,
+  "acc_type": 0.833,
+  "real": "REAL: E=-65.8 | mean_5g=-2.7021 | cpt=1.000 | lex_cov=0.0% |"
+ },
+ {
+  "target": "medici1460_2353",
+  "lang": "it",
+  "seed": 1,
+  "N": 637,
+  "T": 39,
+  "NT": 16.3,
+  "acc_tok": 0.929,
+  "acc_type": 0.821,
+  "real": "REAL: E=2.5 | mean_5g=-2.5503 | cpt=1.000 | lex_cov=0.0% | t"
+ },
+ {
+  "target": "medici1460_2353",
+  "lang": "it",
+  "seed": 2,
+  "N": 637,
+  "T": 39,
+  "NT": 16.3,
+  "acc_tok": 0.943,
+  "acc_type": 0.872,
+  "real": "REAL: E=7.0 | mean_5g=-2.5846 | cpt=1.000 | lex_cov=0.0% | t"
+ },
+ {
+  "target": "medici1460_2353",
+  "lang": "it",
+  "seed": 3,
+  "N": 637,
+  "T": 39,
+  "NT": 16.3,
+  "acc_tok": 0.903,
+  "acc_type": 0.821,
+  "real": "REAL: E=2.5 | mean_5g=-2.5503 | cpt=1.000 | lex_cov=0.0% | t"
+ },
+ {
+  "target": "medici_2310",
+  "lang": "it",
+  "seed": 1,
+  "N": 1155,
+  "T": 35,
+  "NT": 33.0,
+  "acc_tok": 0.0,
+  "acc_type": 0.0,
+  "real": "REAL: E=-937.1 | mean_5g=-3.3679 | cpt=1.000 | lex_cov=0.0% "
+ },
+ {
+  "target": "medici_2310",
+  "lang": "it",
+  "seed": 2,
+  "N": 1155,
+  "T": 35,
+  "NT": 33.0,
+  "acc_tok": 0.0,
+  "acc_type": 0.0,
+  "real": "REAL: E=-957.9 | mean_5g=-3.3179 | cpt=1.000 | lex_cov=0.0% "
+ },
+ {
+  "target": "medici_2310",
+  "lang": "it",
+  "seed": 3,
+  "N": 1155,
+  "T": 35,
+  "NT": 33.0,
+  "acc_tok": 0.859,
+  "acc_type": 0.771,
+  "real": "REAL: E=-778.3 | mean_5g=-3.1973 | cpt=1.000 | lex_cov=0.0% "
+ },
+ {
+  "target": "noceto1537",
+  "lang": "it",
+  "seed": 1,
+  "N": 631,
+  "T": 20,
+  "NT": 31.6,
+  "acc_tok": 0.997,
+  "acc_type": 0.95,
+  "real": "REAL: E=202.7 | mean_5g=-2.1427 | cpt=1.000 | lex_cov=0.0% |"
+ },
+ {
+  "target": "noceto1537",
+  "lang": "it",
+  "seed": 2,
+  "N": 631,
+  "T": 20,
+  "NT": 31.6,
+  "acc_tok": 0.997,
+  "acc_type": 0.95,
+  "real": "REAL: E=202.7 | mean_5g=-2.1427 | cpt=1.000 | lex_cov=0.0% |"
+ },
+ {
+  "target": "noceto1537",
+  "lang": "it",
+  "seed": 3,
+  "N": 631,
+  "T": 20,
+  "NT": 31.6,
+  "acc_tok": 0.997,
+  "acc_type": 0.95,
+  "real": "REAL: E=202.7 | mean_5g=-2.1427 | cpt=1.000 | lex_cov=0.0% |"
+ },
+ {
+  "target": "sega1590",
+  "lang": "it",
+  "seed": 1,
+  "N": 386,
+  "T": 19,
+  "NT": 20.3,
+  "acc_tok": 0.531,
+  "acc_type": 0.421,
+  "real": "REAL: E=-325.7 | mean_5g=-3.1764 | cpt=1.000 | lex_cov=0.0% "
+ },
+ {
+  "target": "sega1590",
+  "lang": "it",
+  "seed": 2,
+  "N": 386,
+  "T": 19,
+  "NT": 20.3,
+  "acc_tok": 0.531,
+  "acc_type": 0.421,
+  "real": "REAL: E=-325.7 | mean_5g=-3.1764 | cpt=1.000 | lex_cov=0.0% "
+ },
+ {
+  "target": "sega1590",
+  "lang": "it",
+  "seed": 3,
+  "N": 386,
+  "T": 19,
+  "NT": 20.3,
+  "acc_tok": 0.531,
+  "acc_type": 0.421,
+  "real": "REAL: E=-325.7 | mean_5g=-3.1764 | cpt=1.000 | lex_cov=0.0% "
+ }
+]

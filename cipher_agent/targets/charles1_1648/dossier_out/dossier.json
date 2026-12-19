@@ -1,0 +1,64 @@
+{
+  "slug": "charles1_1648",
+  "title": "King Charles I → Prince Charles (Carisbrooke Castle, 1 August 1648)",
+  "language": "en",
+  "cipher_type": "nomenclator_1part",
+  "segments_path": "targets/charles1_1648/segments.txt",
+  "readiness": {
+    "N": 88,
+    "T": 66,
+    "N_over_T": 1.33,
+    "firm_codes": 0,
+    "soft_codes": 0,
+    "firm_cov_pct": 0.0,
+    "total_cov_pct": 0.0,
+    "contradictions": 0,
+    "verdict": "BLOCKED_UNDERDETERMINED",
+    "threshold_rule": "65-75% occurrences (N/T < 5 dense nomenclator)"
+  },
+  "contradictions": {},
+  "facts": [
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Printed in Original Letters; transcribed by Satoshi Tomokiyo (Cryptiana)",
+      "tier": "A1",
+      "source": "cryptiana.web.fc2.com/code/charlesii.htm",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Confirmed unsolved in 2021 when Biermann/Bosbach/Brown broke the Sep-Nov 1648 nomenclator",
+      "tier": "A1",
+      "source": "Cipherbrain (April 11, 2021)",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "crib",
+      "code": "",
+      "value": "i thought that ... i command you to doe nothing",
+      "tier": "A1",
+      "source": "Clear text flanking the cipher passage",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "failed_searches": [
+    {
+      "query": "site:dbourdeau.github.io/cyphersolver \"Charles I\" \"1648\"",
+      "source": "cyphersolver",
+      "reason": "Não consta no cyphersolver",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "Encontrar outras cartas no mesmo nomenclador ('sent you by the noble frend')",
+      "archive_target": "Arquivos realistas de 1648 (Jul-Ago 1648)",
+      "impact": "Subir N/T de 1.38 para >= 7 ou obter a tabela alfabética do nomenclador"
+    }
+  ]
+}

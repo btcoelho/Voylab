@@ -1,0 +1,79 @@
+{
+  "slug": "sirtori1604",
+  "title": "Girolamo Sirtori (BNE Mss/994 ff. 83-90, Valladolid, 7 Oct 1604)",
+  "language": "es",
+  "cipher_type": "homo",
+  "segments_path": "targets/sirtori1604_seg.txt",
+  "readiness": {
+    "N": 747,
+    "T": 29,
+    "N_over_T": 25.76,
+    "firm_codes": 0,
+    "soft_codes": 0,
+    "firm_cov_pct": 0.0,
+    "total_cov_pct": 0.0,
+    "contradictions": 0,
+    "verdict": "READY_BLIND",
+    "threshold_rule": "0% cribs needed (N/T >= 10 homophonic)"
+  },
+  "contradictions": {},
+  "facts": [
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "BNE Mss/994 ff. 83-90, Luis Valle de la Cerda (1604)",
+      "tier": "A1",
+      "source": "Cryptiana valle.htm / BNE",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "crib",
+      "code": "",
+      "value": "andresdeprada",
+      "tier": "A1",
+      "source": "Marginal name f. 85r / endorsed f. 88v",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "crib",
+      "code": "",
+      "value": "juanbaptistadetassis",
+      "tier": "A1",
+      "source": "Marginal name ff. 86r-86v / endorsed f. 87v",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "kind": "metadata",
+      "code": "",
+      "value": "Hipótese Eloy Caballero (2012): abreviaturas/esqueleto consonântico com pontos de vogal omitidos na transcrição",
+      "tier": "C",
+      "source": "Nick Pelling / Cryptiana",
+      "excerpt": "",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "failed_searches": [
+    {
+      "query": "site:dbourdeau.github.io/cyphersolver \"sirtori1604\"",
+      "source": "cyphersolver",
+      "reason": "Sem leitura publicada (aguarda scans de alta resolução da BNE)",
+      "retrieved_at": "2026-12-17"
+    },
+    {
+      "query": "\"Sirtori\" 1604 \"cifra\" key OR clave",
+      "source": "Google / Cryptiana",
+      "reason": "Detalhes do esquema de Valle de la Cerda não preservados nos arquivos",
+      "retrieved_at": "2026-12-17"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "Obter scans de alta resolução da BNE (BDH bdh0000174344)",
+      "archive_target": "BNE Mss/994 ff. 83-90",
+      "impact": "Recuperar os pontos/marcas de vogal ausentes na transcrição de 2012 (gomez2012_stream.txt)"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Queries estruturadas para investigação histórica de cifras (adaptado de adverse_media_queries.yaml)
+# Variáveis: {sender}, {recipient}, {year}, {date}, {place}, {shelfmark}, {decode_id}
+
+sources:
+  cyphersolver_check:
+    description: "Verificar primeiro se já existe leitura ou chave parcial"
+    queries:
+      - 'site:dbourdeau.github.io/cyphersolver "{sender}" "{year}"'
+      - 'site:dbourdeau.github.io/cyphersolver "{decode_id}"'
+
+  sibling_keys:
+    description: "Caçar tabelas parciais ou chaves irmãs (tipo Daniel Tant / Marmont 1809)"
+    queries:
+      - '"{sender}" cipher OR chiffre OR nomenclator "{year}" key OR table'
+      - '"{shelfmark}" cipher OR chiffre OR key'
+      - 'site:cryptiana.web.fc2.com "{sender}" OR "{recipient}" OR "{year}"'
+
+  printed_parallels:
+    description: "Procurar texto claro impresso em memórias, correspondências e calendários"
+    queries:
+      - '"{sender}" "{date}" "{place}" site:gallica.bnf.fr OR site:archive.org'
+      - '"{sender}" "{recipient}" "{year}" correspondence OR memoires OR "Calendar of State Papers"'
+      - '"{place}" "{date}" "{recipient}" letter OR depesche OR lettre'
+
+  archive_digitization:
+    description: "Verificar disponibilidade de scans de cartas irmãs nos arquivos"
+    queries:
+      - '"{shelfmark}" digitized OR numerise OR iiif OR scan'
+      - '"{decode_id}" DECODE cipher'
