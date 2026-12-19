@@ -1,4 +1,4 @@
-"""Compara: semente única vs melhor-E de K vs voto de K sementes, nos mesmos dados (janela fixa)."""
+"""Compara: semente única vs melhor-E de K vs voto de K sementes vs voto das 3 melhores por E, nos mesmos dados (janela fixa)."""
 import json,os,subprocess,glob,random,tempfile,re,sys,collections,concurrent.futures as cf
 H=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(H); BIN=ROOT+'/target/release/cipher_agent'
 MODELS={'de':'ngram5_de_dta.bin','fr':'ngram5_fr_500.bin','it':'ngram5_it_500.bin'}
@@ -25,21 +25,30 @@ with cf.ThreadPoolExecutor(max_workers=4) as ex:
 def acc(post,gold):
     tot=ok=0
     for t,(c,u,p) in post.items():
-        if t in gold: tot+=c; ok+=(u==gold[t])
+        if t in gold:
+            tot+=c
+            if u==gold[t]:
+                ok+=c
     return ok/max(1,tot)
 rows=[];agg=collections.defaultdict(list)
 for (tgt,w),L in sorted(runs.items()):
     single=sum(acc(p,g) for _,p,g in L)/len(L)
     bestE=acc(max(L,key=lambda x:x[0])[1],L[0][2])
-    vote={}
-    for t in L[0][1]:
-        v=collections.Counter()
-        for _,p,_ in L:
-            if t in p: v[p[t][1]]+=p[t][2]
-        vote[t]=(L[0][1][t][0],v.most_common(1)[0][0],1.0)
-    vt=acc(vote,L[0][2]); oracle=max(acc(p,g) for _,p,g in L)
-    rows.append((tgt,w,single,bestE,vt,oracle)); 
-    for k,x in zip(('single','bestE','vote','oracle'),(single,bestE,vt,oracle)): agg[k].append(x)
-    print(f'{tgt:16s} w{w} single {single:.2f} bestE {bestE:.2f} vote {vt:.2f} oracle {oracle:.2f}',flush=True)
+    def make_vote(subset):
+        vote={}
+        for t in L[0][1]:
+            v=collections.Counter()
+            for _,p,_ in subset:
+                if t in p: v[p[t][1]]+=p[t][2]
+            if v:
+                vote[t]=(L[0][1][t][0],v.most_common(1)[0][0],1.0)
+        return vote
+    vt=acc(make_vote(L),L[0][2])
+    top3=sorted(L,key=lambda x:x[0],reverse=True)[:3]
+    vt_top3=acc(make_vote(top3),L[0][2])
+    oracle=max(acc(p,g) for _,p,g in L)
+    rows.append((tgt,w,single,bestE,vt,vt_top3,oracle))
+    for k,x in zip(('single','bestE','vote','vote_top3','oracle'),(single,bestE,vt,vt_top3,oracle)): agg[k].append(x)
+    print(f'{tgt:16s} w{w} single {single:.2f} bestE {bestE:.2f} vote {vt:.2f} vote_top3 {vt_top3:.2f} oracle {oracle:.2f}',flush=True)
 print('MÉDIA',{k:round(sum(v)/len(v),3) for k,v in agg.items()})
 json.dump(rows,open(f'{H}/results/consensus_K{K}_s{SUB}.json','w'))
