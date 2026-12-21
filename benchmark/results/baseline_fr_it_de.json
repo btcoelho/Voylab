@@ -1,0 +1,260 @@
+{
+  "timestamp_utc": "2026-12-21T17:24:47.724413+00:00",
+  "git_commit": "2c52f57",
+  "restarts": 12,
+  "seed": 1,
+  "results": [
+    {
+      "case_id": "dole1636_fr",
+      "pct": 100,
+      "num_tokens": 2575,
+      "num_types": 24,
+      "solver": {
+        "model": "ngram5_fr_1600.bin",
+        "restarts": 12,
+        "verdict": "ACEITE",
+        "p1_999": 1.0,
+        "mean_5g": -1.934,
+        "d5g": 2.1611,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 2575,
+        "predicted_tokens": 2575,
+        "correct_tokens": 2572,
+        "coverage": 1.0,
+        "precision": 0.9988349514563106,
+        "overall_accuracy": 0.9988349514563106,
+        "high_conf_count": 2575,
+        "high_conf_errors": 3,
+        "high_conf_error_rate": 0.0011650485436893205,
+        "fv_tokens": 2572,
+        "fv_correct": 2572
+      }
+    },
+    {
+      "case_id": "dole1636_fr",
+      "pct": 25,
+      "num_tokens": 643,
+      "num_types": 22,
+      "solver": {
+        "model": "ngram5_fr_1600.bin",
+        "restarts": 12,
+        "verdict": "ACEITE",
+        "p1_999": 1.0,
+        "mean_5g": -1.7626,
+        "d5g": 1.9883,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 643,
+        "predicted_tokens": 643,
+        "correct_tokens": 643,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "overall_accuracy": 1.0,
+        "high_conf_count": 643,
+        "high_conf_errors": 0,
+        "high_conf_error_rate": 0.0,
+        "fv_tokens": 642,
+        "fv_correct": 642
+      }
+    },
+    {
+      "case_id": "dole1636_fr",
+      "pct": 50,
+      "num_tokens": 1287,
+      "num_types": 22,
+      "solver": {
+        "model": "ngram5_fr_1600.bin",
+        "restarts": 12,
+        "verdict": "ACEITE",
+        "p1_999": 1.0,
+        "mean_5g": -1.9086,
+        "d5g": 2.0471,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 1287,
+        "predicted_tokens": 1287,
+        "correct_tokens": 1286,
+        "coverage": 1.0,
+        "precision": 0.9992229992229992,
+        "overall_accuracy": 0.9992229992229992,
+        "high_conf_count": 1287,
+        "high_conf_errors": 1,
+        "high_conf_error_rate": 0.000777000777000777,
+        "fv_tokens": 1286,
+        "fv_correct": 1286
+      }
+    },
+    {
+      "case_id": "noceto1537_it",
+      "pct": 100,
+      "num_tokens": 631,
+      "num_types": 20,
+      "solver": {
+        "model": "ngram5_it_clean.bin",
+        "restarts": 12,
+        "verdict": "ACEITE",
+        "p1_999": 1.0,
+        "mean_5g": -2.2026,
+        "d5g": 1.5512,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 631,
+        "predicted_tokens": 631,
+        "correct_tokens": 631,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "overall_accuracy": 1.0,
+        "high_conf_count": 631,
+        "high_conf_errors": 0,
+        "high_conf_error_rate": 0.0,
+        "fv_tokens": 631,
+        "fv_correct": 631
+      }
+    },
+    {
+      "case_id": "noceto1537_it",
+      "pct": 25,
+      "num_tokens": 157,
+      "num_types": 19,
+      "solver": {
+        "model": "ngram5_it_clean.bin",
+        "restarts": 12,
+        "verdict": "ACEITE",
+        "p1_999": 1.0,
+        "mean_5g": -2.1845,
+        "d5g": 0.9467,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 157,
+        "predicted_tokens": 157,
+        "correct_tokens": 156,
+        "coverage": 1.0,
+        "precision": 0.9936305732484076,
+        "overall_accuracy": 0.9936305732484076,
+        "high_conf_count": 157,
+        "high_conf_errors": 1,
+        "high_conf_error_rate": 0.006369426751592357,
+        "fv_tokens": 156,
+        "fv_correct": 156
+      }
+    },
+    {
+      "case_id": "noceto1537_it",
+      "pct": 50,
+      "num_tokens": 315,
+      "num_types": 19,
+      "solver": {
+        "model": "ngram5_it_clean.bin",
+        "restarts": 12,
+        "verdict": "ACEITE",
+        "p1_999": 1.0,
+        "mean_5g": -2.2309,
+        "d5g": 1.3171,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 315,
+        "predicted_tokens": 315,
+        "correct_tokens": 315,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "overall_accuracy": 1.0,
+        "high_conf_count": 315,
+        "high_conf_errors": 0,
+        "high_conf_error_rate": 0.0,
+        "fv_tokens": 310,
+        "fv_correct": 310
+      }
+    },
+    {
+      "case_id": "pentz1630_de",
+      "pct": 100,
+      "num_tokens": 532,
+      "num_types": 22,
+      "solver": {
+        "model": "ngram5_de_1600.bin",
+        "restarts": 12,
+        "verdict": "REJEITADA",
+        "p1_999": 1.0,
+        "mean_5g": -2.6983,
+        "d5g": 1.2077,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 532,
+        "predicted_tokens": 532,
+        "correct_tokens": 530,
+        "coverage": 1.0,
+        "precision": 0.9962406015037594,
+        "overall_accuracy": 0.9962406015037594,
+        "high_conf_count": 532,
+        "high_conf_errors": 2,
+        "high_conf_error_rate": 0.0037593984962406013,
+        "fv_tokens": 0,
+        "fv_correct": 0
+      }
+    },
+    {
+      "case_id": "pentz1630_de",
+      "pct": 25,
+      "num_tokens": 133,
+      "num_types": 20,
+      "solver": {
+        "model": "ngram5_de_1600.bin",
+        "restarts": 12,
+        "verdict": "REJEITADA",
+        "p1_999": 1.0,
+        "mean_5g": -2.3934,
+        "d5g": 0.8083,
+        "tied": 2
+      },
+      "metrics": {
+        "total_tokens": 133,
+        "predicted_tokens": 133,
+        "correct_tokens": 127,
+        "coverage": 1.0,
+        "precision": 0.9548872180451128,
+        "overall_accuracy": 0.9548872180451128,
+        "high_conf_count": 133,
+        "high_conf_errors": 6,
+        "high_conf_error_rate": 0.045112781954887216,
+        "fv_tokens": 0,
+        "fv_correct": 0
+      }
+    },
+    {
+      "case_id": "pentz1630_de",
+      "pct": 50,
+      "num_tokens": 266,
+      "num_types": 22,
+      "solver": {
+        "model": "ngram5_de_1600.bin",
+        "restarts": 12,
+        "verdict": "REJEITADA",
+        "p1_999": 1.0,
+        "mean_5g": -2.6444,
+        "d5g": 0.8185,
+        "tied": 8
+      },
+      "metrics": {
+        "total_tokens": 266,
+        "predicted_tokens": 266,
+        "correct_tokens": 264,
+        "coverage": 1.0,
+        "precision": 0.9924812030075187,
+        "overall_accuracy": 0.9924812030075187,
+        "high_conf_count": 266,
+        "high_conf_errors": 2,
+        "high_conf_error_rate": 0.007518796992481203,
+        "fv_tokens": 0,
+        "fv_correct": 0
+      }
+    }
+  ]
+}
