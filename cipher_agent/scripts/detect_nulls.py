@@ -69,25 +69,27 @@ def main() -> int:
     model = Path(args.model)
     units = Path(args.units)
     base = score_without(toks, set(), model, units, args.restarts, args.seed)
-    print(f"Baseline mean_5g: {base:.4f} (N={len(toks)}, cands={len(cands)})\n")
-    print(f"{'Sym':>8s} {'N':>4s} | {'mean_5g':>8s} {'delta':>8s} | Flag")
-    print("-" * 44)
+    print(f"Baseline mean_5g: {base:.4f} (N={len(toks)}, cands={len(cands)})\n", flush=True)
 
     rows = []
-    for t in cands:
+    for idx, t in enumerate(cands, 1):
         s = score_without(toks, {t}, model, units, args.restarts, args.seed)
         d = s - base
         rows.append({"token": t, "count": counts[t], "mean_5g": s, "delta": d})
+        flag = "NULL?" if d >= args.min_delta else ""
+        print(f"[{idx:2d}/{len(cands):2d}] {t:>8s} (N={counts[t]:3d}) -> mean_5g={s:8.4f} delta={d:+8.4f} {flag}", flush=True)
 
     rows.sort(key=lambda r: -r["delta"])
+    print(f"\n{'Sym':>8s} {'N':>4s} | {'mean_5g':>8s} {'delta':>8s} | Flag", flush=True)
+    print("-" * 44, flush=True)
     nulls = []
     for r in rows:
         flag = "NULL?" if r["delta"] >= args.min_delta else ""
         if flag:
             nulls.append(r["token"])
-        print(f"{r['token']:>8s} {r['count']:4d} | {r['mean_5g']:8.4f} {r['delta']:+8.4f} | {flag}")
+        print(f"{r['token']:>8s} {r['count']:4d} | {r['mean_5g']:8.4f} {r['delta']:+8.4f} | {flag}", flush=True)
 
-    print(f"\nSugeridos como NULL (delta >= {args.min_delta}): {nulls}")
+    print(f"\nSugeridos como NULL (delta >= {args.min_delta}): {nulls}", flush=True)
     if args.json_out:
         out = Path(args.json_out)
         out.parent.mkdir(parents=True, exist_ok=True)
