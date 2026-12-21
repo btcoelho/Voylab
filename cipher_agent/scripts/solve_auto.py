@@ -44,16 +44,21 @@ def discover_models(explicit: list[str] | None) -> list[tuple[str, Path]]:
     if not candidates[1][1].exists() and (DATA_DIR / "ngram5_it_dec.bin").exists():
         candidates[1] = ("IT", DATA_DIR / "ngram5_it_dec.bin")
 
+    has_it_clean = (DATA_DIR / "ngram5_it_clean.bin").exists()
     found = [(lbl, p) for lbl, p in candidates if p.exists()]
     seen_paths = {p.resolve() for _, p in found}
     seen_labels = {lbl for lbl, _ in found}
     for p in sorted(DATA_DIR.glob("ngram5_*.bin")):
-        if "tiny" in p.stem.lower():
+        stem_l = p.stem.lower()
+        if "tiny" in stem_l:
+            continue
+        if has_it_clean and stem_l == "ngram5_it_dec":
             continue
         tag = p.stem.replace("ngram5_", "").split("_")[0].upper()
-        if p.resolve() not in seen_paths and tag not in seen_labels:
+        rp = p.resolve()
+        if rp not in seen_paths and tag not in seen_labels:
             found.append((tag, p))
-            seen_paths.add(p.resolve())
+            seen_paths.add(rp)
             seen_labels.add(tag)
     return found
 
