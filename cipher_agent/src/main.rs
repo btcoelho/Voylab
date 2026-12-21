@@ -17,7 +17,7 @@ fn print_help() {
          Usage:\n  \
            cipher_agent profile --segments <path>\n  \
            cipher_agent pattern --segments <path> --units <path> [--words w1,w2,...] [--dict <path>] [--mode <mode>] [--lock tok=unit,...] [--min-tokens 4] [--top 20]\n  \
-           cipher_agent solve --segments <path> --units <path> --model <path> [--mode <homo|strat|strat_loose|strat21|nomenclator|free>] [--mdl-pen 0.0] [--lock tok=unit,...] [--restarts 16] [--sweeps 200] [--threads 4] [--check-shuf]"
+           cipher_agent solve --segments <path> --units <path> --model <path> [--mode <homo|strat|strat_loose|strat21|nomenclator|free>] [--mdl-pen 0.0] [--lock tok=unit,...] [--restarts 16] [--sweeps 200] [--threads 4] [--check-shuf] [--fold-uv-ij] [--pair-polish]"
     );
 }
 
@@ -140,6 +140,8 @@ fn main() {
                     "--dict-polish" => dict_polish = Some(PathBuf::from(parse_flag_val(&args, &mut i).unwrap())),
                     "--dump-posteriors" => dump_posteriors = Some(PathBuf::from(parse_flag_val(&args, &mut i).unwrap())),
                     "--pt" => cfg.use_pt = true,
+                    "--fold-uv-ij" => cfg.fold_uv_ij = true,
+                    "--pair-polish" => cfg.pair_polish = true,
                     "--threads" => cfg.threads = parse_flag_val(&args, &mut i).unwrap().parse().unwrap(),
                     "--seed" => cfg.seed = parse_flag_val(&args, &mut i).unwrap().parse().unwrap(),
                     "--check-shuf" => check_shuf = true,

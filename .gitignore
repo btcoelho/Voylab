@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 research/TRONCO-01/v3/results/instrumento/*.jsonl
 research/TRONCO-01/v3/results/instrumento/**/*.jsonl
+.aider*
+
+cipher_agent/data/corpora_*/
+cipher_agent/data/ngram5_*.bin

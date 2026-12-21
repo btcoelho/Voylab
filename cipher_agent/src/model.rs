@@ -43,7 +43,7 @@ fn read_f32_be<R: Read>(r: &mut R) -> std::io::Result<f32> {
 }
 
 impl NgramModel {
-    pub fn load_backoff(path: &Path) -> Result<Self, String> {
+    pub fn load_backoff(path: &Path, fold_uv_ij: bool) -> Result<Self, String> {
         let fh = File::open(path).map_err(|e| format!("Failed to open {:?}: {}", path, e))?;
         let mut r = BufReader::new(fh);
 
@@ -85,11 +85,22 @@ impl NgramModel {
                 *v /= tot_cnt;
             }
         }
+        if fold_uv_ij {
+            fr[8] += fr[9];
+            fr[9] = 0.0;
+            fr[20] += fr[21];
+            fr[21] = 0.0;
+        }
         let mut fr_1l = [0.0f64; 26];
         let mut sum_1l = 0.0f64;
+        let active_n = if fold_uv_ij { 24.0 } else { 26.0 };
         for i in 0..26 {
-            fr_1l[i] = 0.70 * fr[i] + 0.30 / 26.0;
-            sum_1l += fr_1l[i];
+            if fold_uv_ij && (i == 9 || i == 21) {
+                fr_1l[i] = 0.0;
+            } else {
+                fr_1l[i] = 0.70 * fr[i] + 0.30 / active_n;
+                sum_1l += fr_1l[i];
+            }
         }
         for v in &mut fr_1l {
             *v /= sum_1l;
@@ -117,11 +128,11 @@ impl NgramModel {
             lp3: Vec::new(),
             lp4: Vec::new(),
         };
-        m.convert_to_backoff_cond(153_800_000.0, 5.0, 10.0, 15.0, 20.0);
+        m.convert_to_backoff_cond(153_800_000.0, 5.0, 10.0, 15.0, 20.0, fold_uv_ij);
         Ok(m)
     }
 
-    fn convert_to_backoff_cond(&mut self, n_corpus: f64, a2: f64, a3: f64, a4: f64, a5: f64) {
+    fn convert_to_backoff_cond(&mut self, n_corpus: f64, a2: f64, a3: f64, a4: f64, a5: f64, fold_uv_ij: bool) {
         let mut c1 = [0.0f64; 26];
         let mut c2 = vec![0.0f64; N2];
         let mut c3 = vec![0.0f64; N3];
@@ -129,6 +140,54 @@ impl NgramModel {
         let mut n4_ctx = vec![0.0f64; N4];
 
         let thresh = self.unk_lp + 0.01;
+        #[inline(always)]
+        fn fold_ch(c: usize) -> usize {
+            match c {
+                9 => 8,
+                21 => 20,
+                _ => c,
+            }
+        }
+        #[inline(always)]
+        fn is_folded_out(c: usize) -> bool {
+            c == 9 || c == 21
+        }
+        #[inline(always)]
+        fn safe_ln(v: f64) -> f32 {
+            if v > 0.0 { v.ln() as f32 } else { -30.0 }
+        }
+        if fold_uv_ij {
+            let mut fidx_src = 0usize;
+            for a in 0..26 {
+                let fa = fold_ch(a);
+                for b in 0..26 {
+                    let fb = fold_ch(b);
+                    for c in 0..26 {
+                        let fc = fold_ch(c);
+                        for d in 0..26 {
+                            let fd = fold_ch(d);
+                            for e in 0..26 {
+                                let fe = fold_ch(e);
+                                let val = self.lp[fidx_src];
+                                let cnt = if val > thresh {
+                                    ((val as f64).exp() * n_corpus) as f32
+                                } else {
+                                    0.0f32
+                                };
+                                let fidx = (((fa * 26 + fb) * 26 + fc) * 26 + fd) * 26 + fe;
+                                if fidx == fidx_src {
+                                    self.lp[fidx_src] = cnt;
+                                } else {
+                                    self.lp[fidx] += cnt;
+                                    self.lp[fidx_src] = 0.0;
+                                }
+                                fidx_src += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
         let mut idx = 0usize;
         for a in 0..26 {
             for b in 0..26 {
@@ -141,8 +200,14 @@ impl NgramModel {
                         let mut row_sum = 0.0f64;
                         for e in 0..26 {
                             let val = self.lp[idx];
-                            if val > thresh {
-                                let cnt = (val as f64).exp() * n_corpus;
+                            let cnt = if fold_uv_ij {
+                                if val > 0.0 { val as f64 } else { 0.0 }
+                            } else if val > thresh {
+                                (val as f64).exp() * n_corpus
+                            } else {
+                                0.0
+                            };
+                            if cnt > 0.0 {
                                 c4[bcd_base + e] += cnt;
                                 c3[cd_base + e] += cnt;
                                 c2[d_base + e] += cnt;
@@ -158,11 +223,17 @@ impl NgramModel {
         }
 
         let sum1: f64 = c1.iter().sum();
+        let denom1 = sum1 + if fold_uv_ij { 24.0 } else { 26.0 };
         let mut p1 = [0.0f64; 26];
         self.lp1 = vec![0.0f32; 26];
         for e in 0..26 {
-            p1[e] = (c1[e] + 1.0) / (sum1 + 26.0);
-            self.lp1[e] = p1[e].ln() as f32;
+            if fold_uv_ij && is_folded_out(e) {
+                p1[e] = 0.0;
+                self.lp1[e] = -30.0;
+            } else {
+                p1[e] = (c1[e] + 1.0) / denom1;
+                self.lp1[e] = p1[e].ln() as f32;
+            }
         }
 
         let mut p2 = vec![0.0f64; N2];
@@ -173,7 +244,7 @@ impl NgramModel {
             for e in 0..26 {
                 let v = (c2[base + e] + a2 * p1[e]) / (sd + a2);
                 p2[base + e] = v;
-                self.lp2[base + e] = v.ln() as f32;
+                self.lp2[base + e] = safe_ln(v);
             }
         }
 
@@ -187,7 +258,7 @@ impl NgramModel {
                 for e in 0..26 {
                     let v = (c3[base + e] + a3 * p2[d_base + e]) / (scd + a3);
                     p3[base + e] = v;
-                    self.lp3[base + e] = v.ln() as f32;
+                    self.lp3[base + e] = safe_ln(v);
                 }
             }
         }
@@ -203,7 +274,7 @@ impl NgramModel {
                     for e in 0..26 {
                         let v = (c4[base + e] + a4 * p3[cd_base + e]) / (sbcd + a4);
                         p4[base + e] = v;
-                        self.lp4[base + e] = v.ln() as f32;
+                        self.lp4[base + e] = safe_ln(v);
                     }
                 }
             }
@@ -219,13 +290,15 @@ impl NgramModel {
                         let n4v = n4_ctx[ctx4 + d] + a5;
                         for e in 0..26 {
                             let val = self.lp[idx];
-                            let cnt = if val > thresh {
+                            let cnt = if fold_uv_ij {
+                                if val > 0.0 { val as f64 } else { 0.0 }
+                            } else if val > thresh {
                                 (val as f64).exp() * n_corpus
                             } else {
                                 0.0
                             };
                             let p5v = (cnt + a5 * p4[bcd_base + e]) / n4v;
-                            self.lp[idx] = p5v.ln() as f32;
+                            self.lp[idx] = safe_ln(p5v);
                             idx += 1;
                         }
                     }

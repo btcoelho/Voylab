@@ -69,6 +69,8 @@ pub struct SolveConfig {
     pub w_mono: f64,
     pub w_lex: f64,
     pub use_pt: bool,
+    pub fold_uv_ij: bool,
+    pub pair_polish: bool,
     pub max_let_hom: usize,
     pub t0: f64,
     pub t1: f64,
@@ -97,6 +99,8 @@ impl Default for SolveConfig {
             w_mono: 0.0,
             w_lex: 1.5,
             use_pt: false,
+            fold_uv_ij: false,
+            pair_polish: false,
             max_let_hom: 4,
             t0: 25.0,
             t1: 0.20,
@@ -761,6 +765,37 @@ fn swap_1l_owners(
     }
 }
 
+fn window_verdict(
+    posteriors: &[Vec<(usize, f64)>],
+    type_cnt: &[usize],
+    mean_5g: f64,
+    d5g: Option<f64>,
+    tied_top: usize,
+) -> (&'static str, f64) {
+    let mut tot = 0usize;
+    let mut hc = 0usize;
+    for (t, ps) in posteriors.iter().enumerate() {
+        let c = type_cnt[t];
+        tot += c;
+        if ps.first().map_or(false, |&(_, p1)| p1 >= 0.999) {
+            hc += c;
+        }
+    }
+    let fp1 = hc as f64 / tot.max(1) as f64;
+    let v = if fp1 >= 0.80
+        && tied_top >= 2
+        && mean_5g >= -2.25
+        && d5g.map_or(true, |d| d >= 0.50)
+    {
+        "ACEITE"
+    } else if fp1 < 0.50 || mean_5g < -2.35 || d5g.map_or(false, |d| d <= 0.20) {
+        "REJEITADA"
+    } else {
+        "INCONCLUSIVO"
+    };
+    (v, fp1)
+}
+
 pub struct RunOutcome {
     pub best_energy: f64,
     pub best_mean_5g: f64,
@@ -770,6 +805,11 @@ pub struct RunOutcome {
     pub top4_consensus: usize,
     pub consensus_pairs: Vec<usize>,
     pub posteriors: Vec<Vec<(usize, f64)>>,
+    pub k_post: usize,
+    pub ess: f64,
+    pub e_gap_01: f64,
+    pub tied_top: usize,
+    pub unw_75: f64,
     pub decoded_segments: Vec<String>,
 }
 
@@ -788,6 +828,173 @@ fn state_lex_cov(p: &Problem, key: &[usize]) -> f64 {
         tot += s.len();
     }
     if tot > 0 { cov as f64 / tot as f64 } else { 0.0 }
+}
+
+fn pair_cooc_polish(
+    p: &Problem,
+    model: &NgramModel,
+    st: &mut State,
+    cfg: &SolveConfig,
+    seed: u64,
+) {
+    if p.types.len() < 2 {
+        return;
+    }
+    let mut cooc_map: HashMap<(usize, usize), usize> = HashMap::new();
+    for seg in &p.segs {
+        let slen = seg.len();
+        for i in 0..slen {
+            let t1 = seg[i];
+            if p.locked_unit[t1].is_some() {
+                continue;
+            }
+            let end = (i + 5).min(slen);
+            for j in (i + 1)..end {
+                let t2 = seg[j];
+                if t2 == t1 || p.locked_unit[t2].is_some() {
+                    continue;
+                }
+                let pair = if t1 < t2 { (t1, t2) } else { (t2, t1) };
+                *cooc_map.entry(pair).or_insert(0) += 1;
+            }
+        }
+    }
+    if cooc_map.is_empty() {
+        return;
+    }
+    let mut pairs: Vec<((usize, usize), usize)> = cooc_map.into_iter().collect();
+    pairs.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    pairs.truncate(120);
+
+    const TOP_K: usize = 6;
+    const MAX_ROUNDS: usize = 5;
+    let max_hom = p.max_let_hom;
+    let mut rng = Rng(seed);
+    let mut trial = init_state(p, model, &mut rng);
+
+    let eval_key = |tr: &mut State, key: &[usize]| -> f64 {
+        tr.key.copy_from_slice(key);
+        recompute_state(p, model, tr, false, cfg.alpha_end, cfg.w_kl_1l_end);
+        tr.energy
+    };
+
+    let mut work_key = st.key.clone();
+    let mut cur_e = eval_key(&mut trial, &work_key);
+
+    for _round in 0..MAX_ROUNDS {
+        let cur_used = trial.unit_used.clone();
+        let mut top_alts: Vec<Vec<usize>> = vec![Vec::new(); p.types.len()];
+        let mut best_move: Option<(f64, usize, usize, Option<(usize, usize)>)> = None;
+
+        for t in 0..p.types.len() {
+            if p.locked_unit[t].is_some() {
+                continue;
+            }
+            let old_u = work_key[t];
+            let mut cands: Vec<(f64, usize)> = Vec::new();
+            for &au in &p.allowed_units[t] {
+                if au == old_u {
+                    continue;
+                }
+                if max_hom > 0 && cur_used[au] > max_hom {
+                    continue;
+                }
+                work_key[t] = au;
+                let e = eval_key(&mut trial, &work_key);
+                if (max_hom == 0 || cur_used[au] < max_hom)
+                    && e > cur_e + 1e-6
+                    && best_move.map_or(true, |(be, _, _, _)| e > be)
+                {
+                    best_move = Some((e, t, au, None));
+                }
+                cands.push((e, au));
+            }
+            work_key[t] = old_u;
+            cands.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+            top_alts[t] = cands.into_iter().take(TOP_K).map(|(_, u)| u).collect();
+        }
+
+        for &((t1, t2), _) in &pairs {
+            let old1 = work_key[t1];
+            let old2 = work_key[t2];
+            for &u1 in &top_alts[t1] {
+                work_key[t1] = u1;
+                for &u2 in &top_alts[t2] {
+                    if max_hom > 0 {
+                        let mut c1 = cur_used[u1] as isize;
+                        if old2 == u1 {
+                            c1 -= 1;
+                        }
+                        c1 += 1;
+                        if u2 == u1 {
+                            c1 += 1;
+                        }
+                        let ok = if u2 == u1 {
+                            c1 <= max_hom as isize
+                        } else {
+                            let mut c2 = cur_used[u2] as isize;
+                            if old1 == u2 {
+                                c2 -= 1;
+                            }
+                            c2 += 1;
+                            c1 <= max_hom as isize && c2 <= max_hom as isize
+                        };
+                        if !ok {
+                            continue;
+                        }
+                    }
+                    work_key[t2] = u2;
+                    let e = eval_key(&mut trial, &work_key);
+                    if e > cur_e + 1e-6 && best_move.map_or(true, |(be, _, _, _)| e > be) {
+                        best_move = Some((e, t1, u1, Some((t2, u2))));
+                    }
+                }
+            }
+            work_key[t1] = old1;
+            work_key[t2] = old2;
+        }
+
+        if let Some((_ne, t1, u1, opt2)) = best_move {
+            work_key[t1] = u1;
+            if let Some((t2, u2)) = opt2 {
+                work_key[t2] = u2;
+            }
+            st.key.copy_from_slice(&work_key);
+            recompute_state(p, model, st, false, cfg.alpha_end, cfg.w_kl_1l_end);
+            let mut cold = st.clone();
+            for _ in 0..3 {
+                gibbs_sweep(
+                    p,
+                    model,
+                    &mut cold,
+                    &mut rng,
+                    0.05,
+                    false,
+                    cfg.alpha_end,
+                    cfg.w_kl_1l_end,
+                );
+                swap_1l_owners(
+                    p,
+                    model,
+                    &mut cold,
+                    &mut rng,
+                    0.05,
+                    false,
+                    cfg.alpha_end,
+                    cfg.w_kl_1l_end,
+                );
+                if cold.energy > st.energy + 1e-6 {
+                    *st = cold.clone();
+                }
+            }
+            work_key.copy_from_slice(&st.key);
+            cur_e = eval_key(&mut trial, &work_key);
+        } else {
+            break;
+        }
+    }
+    st.key.copy_from_slice(&work_key);
+    recompute_state(p, model, st, false, cfg.alpha_end, cfg.w_kl_1l_end);
 }
 
 fn solve_problem(p: &Problem, model: &NgramModel, cfg: &SolveConfig) -> RunOutcome {
@@ -996,6 +1203,29 @@ fn solve_problem(p: &Problem, model: &NgramModel, cfg: &SolveConfig) -> RunOutco
         });
     }
 
+    if cfg.pair_polish {
+        let mut cache: HashMap<Vec<usize>, State> = HashMap::new();
+        for (ri, st) in results.iter_mut().enumerate() {
+            if let Some(cached) = cache.get(&st.key) {
+                *st = cached.clone();
+            } else {
+                let k_orig = st.key.clone();
+                let seed = cfg.seed ^ ((ri as u64 + 1).wrapping_mul(0x517C_C1B7_2722_0A95));
+                pair_cooc_polish(p, model, st, cfg, seed);
+                cache.insert(k_orig, st.clone());
+            }
+        }
+        if !p.lex_dict.is_empty() && p.w_lex > 0.0 {
+            results.sort_by(|a, b| {
+                let sa = a.energy + p.w_lex * (a.total_chars as f64) * state_lex_cov(p, &a.key);
+                let sb = b.energy + p.w_lex * (b.total_chars as f64) * state_lex_cov(p, &b.key);
+                sb.partial_cmp(&sa).unwrap()
+            });
+        } else {
+            results.sort_by(|a, b| b.energy.partial_cmp(&a.energy).unwrap());
+        }
+    }
+
     let best = &results[0];
     let best_lex_cov = state_lex_cov(p, &best.key);
     let mut top_types: Vec<usize> = (0..p.types.len()).collect();
@@ -1027,8 +1257,31 @@ fn solve_problem(p: &Problem, model: &NgramModel, cfg: &SolveConfig) -> RunOutco
         chain_w.push(w);
         w_sum += w;
     }
+    let sum_w2: f64 = chain_w.iter().map(|w| w * w).sum();
+    let ess = if sum_w2 > 0.0 { (w_sum * w_sum) / sum_w2 } else { 0.0 };
+    let e_gap_01 = if results.len() >= 2 { e0 - results[1].energy } else { 0.0 };
+    let tied_top = results
+        .iter()
+        .take(k_post)
+        .filter(|st| (e0 - st.energy).abs() <= 0.01)
+        .count();
+    let min_ag = (k_post * 3 + 3) / 4;
+    let mut unw_ok = 0usize;
+    let mut unw_tot = 0usize;
+
     let mut posteriors = Vec::with_capacity(p.types.len());
     for t in 0..p.types.len() {
+        let c = p.type_cnt[t];
+        let target_u = best.key[t];
+        let ag = results
+            .iter()
+            .take(k_post)
+            .filter(|st| st.key[t] == target_u)
+            .count();
+        unw_tot += c;
+        if ag >= min_ag {
+            unw_ok += c;
+        }
         let mut mass: HashMap<usize, f64> = HashMap::new();
         for r in 0..k_post {
             *mass.entry(results[r].key[t]).or_insert(0.0) += chain_w[r] / w_sum.max(1e-12);
@@ -1038,6 +1291,7 @@ fn solve_problem(p: &Problem, model: &NgramModel, cfg: &SolveConfig) -> RunOutco
         vec_m.truncate(3);
         posteriors.push(vec_m);
     }
+    let unw_75 = unw_ok as f64 / unw_tot.max(1) as f64;
 
     let decoded_segments = p
         .segs
@@ -1053,6 +1307,11 @@ fn solve_problem(p: &Problem, model: &NgramModel, cfg: &SolveConfig) -> RunOutco
 
     RunOutcome {
         best_energy: best.energy,
+        k_post,
+        ess,
+        e_gap_01,
+        tied_top,
+        unw_75,
         best_mean_5g: if best.cnt_5g > 0 {
             best.sum_5g / best.cnt_5g as f64
         } else {
@@ -1238,8 +1497,34 @@ pub fn run_solve(
     cfg: &SolveConfig,
     check_shuf: bool,
 ) -> Result<(), String> {
-    let model = NgramModel::load_backoff(model_path)?;
+    let model = NgramModel::load_backoff(model_path, cfg.fold_uv_ij)?;
     let (units, by_name) = load_units(units_path)?;
+    let (units, by_name) = if cfg.fold_uv_ij {
+        let mut new_units = Vec::with_capacity(units.len());
+        let mut old_to_new = vec![None; units.len()];
+        for (old_i, u) in units.into_iter().enumerate() {
+            if u.chars.iter().any(|&c| c == 9 || c == 21) {
+                continue;
+            }
+            old_to_new[old_i] = Some(new_units.len());
+            new_units.push(u);
+        }
+        let mut new_by_name = HashMap::new();
+        for (k, old_i) in by_name {
+            if let Some(ni) = old_to_new[old_i] {
+                new_by_name.insert(k, ni);
+            }
+        }
+        if let Some(&i_idx) = new_by_name.get("i") {
+            new_by_name.entry("j".to_string()).or_insert(i_idx);
+        }
+        if let Some(&u_idx) = new_by_name.get("u") {
+            new_by_name.entry("v".to_string()).or_insert(u_idx);
+        }
+        (new_units, new_by_name)
+    } else {
+        (units, by_name)
+    };
     let raw_segs = load_segments(seg_path)?;
 
     let locks = parse_lock_map(locks_raw, &by_name, units_path)?;
@@ -1250,6 +1535,7 @@ pub fn run_solve(
         (HashSet::new(), 0)
     };
 
+    let mut shuf_d5g: Option<f64> = None;
     let prob = build_problem(
         &raw_segs,
         units.clone(),
@@ -1270,36 +1556,55 @@ pub fn run_solve(
     let real = solve_problem(&prob, &model, cfg);
 
     if check_shuf {
+        let shuf_seeds = [1234567, 2345679, 3456791, 4567903, 5679017];
+        let mut rng = Rng(1234567);
         let mut flat: Vec<String> = raw_segs.iter().flat_map(|s| s.iter().cloned()).collect();
-        let mut rng = Rng(cfg.seed ^ 0x5555_5555);
-        for i in (1..flat.len()).rev() {
-            let j = rng.gen_range(i + 1);
-            flat.swap(i, j);
+        let mut shuf_runs: Vec<RunOutcome> = Vec::with_capacity(shuf_seeds.len());
+        for &s_seed in &shuf_seeds {
+            for i in (1..flat.len()).rev() {
+                let j = rng.gen_range(i + 1);
+                flat.swap(i, j);
+            }
+            let mut shuf_segs = Vec::with_capacity(raw_segs.len());
+            let mut pos = 0;
+            for s in &raw_segs {
+                shuf_segs.push(flat[pos..pos + s.len()].to_vec());
+                pos += s.len();
+            }
+            let shuf_prob = build_problem(
+                &shuf_segs,
+                units.clone(),
+                &cfg.mode,
+                &locks,
+                &soft_locks,
+                cfg.soft_bonus,
+                cfg.w_prior,
+                cfg.w_mono,
+                lex_dict.clone(),
+                lex_max_len,
+                cfg.w_lex,
+                cfg.w_kl,
+                cfg.max_let_hom,
+                cfg.mdl_pen,
+                &model,
+            )?;
+            let mut shuf_cfg = cfg.clone();
+            shuf_cfg.seed = s_seed;
+            shuf_runs.push(solve_problem(&shuf_prob, &model, &shuf_cfg));
         }
-        let mut shuf_segs = Vec::with_capacity(raw_segs.len());
-        let mut pos = 0;
-        for s in &raw_segs {
-            shuf_segs.push(flat[pos..pos + s.len()].to_vec());
-            pos += s.len();
-        }
-        let shuf_prob = build_problem(
-            &shuf_segs,
-            units,
-            &cfg.mode,
-            &locks,
-            &soft_locks,
-            cfg.soft_bonus,
-            cfg.w_prior,
-            cfg.w_mono,
-            lex_dict,
-            lex_max_len,
-            cfg.w_lex,
-            cfg.w_kl,
-            cfg.max_let_hom,
-            cfg.mdl_pen,
-            &model,
-        )?;
-        let shuf = solve_problem(&shuf_prob, &model, cfg);
+        let mut g_vals: Vec<f64> = shuf_runs.iter().map(|r| r.best_mean_5g).collect();
+        g_vals.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+        let mut e_vals: Vec<f64> = shuf_runs.iter().map(|r| r.best_energy).collect();
+        e_vals.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+        let mid = shuf_runs.len() / 2;
+        let med_5g = g_vals[mid];
+        let med_e = e_vals[mid];
+        shuf_runs.sort_by(|a, b| {
+            a.best_mean_5g
+                .partial_cmp(&b.best_mean_5g)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        let shuf_rep = &shuf_runs[mid];
         println!(
             "=== CIPHER_AGENT SOLVE mode={} N={} T={} mdl_pen={:.2} pt={} w_mono={:.2} ===",
             cfg.mode,
@@ -1315,9 +1620,18 @@ pub fn run_solve(
         );
         println!(
             "SHUF: E={:.1} | mean_5g={:.4} | cpt={:.3} | lex_cov={:.1}% | top25_3of4={}/25",
-            shuf.best_energy, shuf.best_mean_5g, shuf.best_cpt, 100.0 * shuf.best_lex_cov, shuf.top4_consensus
+            med_e, med_5g, shuf_rep.best_cpt, 100.0 * shuf_rep.best_lex_cov, shuf_rep.top4_consensus
         );
-        println!("DELTA_E: {:+.1}", real.best_energy - shuf.best_energy);
+        println!("DELTA_E: {:+.1}", real.best_energy - med_e);
+        println!(
+            "SHUF_K{}: 5g=[{:.4}..{:.4}] E=[{:.1}..{:.1}]",
+            shuf_runs.len(),
+            g_vals[0],
+            g_vals[g_vals.len() - 1],
+            e_vals[0],
+            e_vals[e_vals.len() - 1]
+        );
+        shuf_d5g = Some(real.best_mean_5g - med_5g);
     } else {
         println!(
             "=== CIPHER_AGENT SOLVE mode={} N={} T={} mdl_pen={:.2} pt={} w_mono={:.2} ===",
@@ -1333,6 +1647,16 @@ pub fn run_solve(
             real.best_energy, real.best_mean_5g, real.best_cpt, 100.0 * real.best_lex_cov, real.top4_consensus
         );
     }
+
+    let (win_verdict, fp1_999) =
+        window_verdict(&real.posteriors, &prob.type_cnt, real.best_mean_5g, shuf_d5g, real.tied_top);
+    let d5g_s = shuf_d5g
+        .map(|d| format!("{:+.4}", d))
+        .unwrap_or_else(|| "na".to_string());
+    println!(
+        "VERDICT_v2: {} | p1_999={:.3} | mean_5g={:.4} | d5g={} | unw75={:.3} | ess={:.2}/{} | dE01={:.2} | tied={}",
+        win_verdict, fp1_999, real.best_mean_5g, d5g_s, real.unw_75, real.ess, real.k_post, real.e_gap_01, real.tied_top
+    );
 
     let mut top_types: Vec<usize> = (0..prob.types.len()).collect();
     top_types.sort_by(|&a, &b| prob.type_cnt[b].cmp(&prob.type_cnt[a]));
@@ -1353,15 +1677,106 @@ pub fn run_solve(
 
     if let Some(pp) = dump_posteriors {
         use std::fmt::Write as _;
-        let mut out = String::from("token\tcount\ttop1\tp1\ttop2\tp2\ttop3\tp3\n");
+        let mut rng_m = Rng(1);
+        let mut trial = init_state(&prob, &model, &mut rng_m);
+        let mut work_key = real.best_key.clone();
+        let eval_key = |st: &mut State, k: &[usize]| -> f64 {
+            st.key.copy_from_slice(k);
+            recompute_state(&prob, &model, st, false, cfg.alpha_end, cfg.w_kl_1l_end);
+            let lex_b = if !prob.lex_dict.is_empty() && prob.w_lex > 0.0 {
+                prob.w_lex * (st.total_chars as f64) * state_lex_cov(&prob, &st.key)
+            } else {
+                0.0
+            };
+            st.energy + lex_b
+        };
+        let e0 = eval_key(&mut trial, &work_key);
+        let best_used = trial.unit_used.clone();
+
+        let mut out = String::from(
+            "token\tcount\ttop1\tp1\ttop2\tp2\ttop3\tp3\tbest_u\tde_flip\tflip_u2\tde_swap\tswap_tok\tstatus\n",
+        );
         for &t in &top_types {
             let ps = &real.posteriors[t];
             let (u1, p1) = ps.get(0).copied().unwrap_or((0, 0.0));
             let (u2, p2) = ps.get(1).copied().unwrap_or((0, 0.0));
             let (u3, p3) = ps.get(2).copied().unwrap_or((0, 0.0));
+
+            let bu = real.best_key[t];
+            let mut best_flip: Option<(f64, usize)> = None;
+            let mut best_swap: Option<(f64, usize)> = None;
+            if prob.locked_unit[t].is_none() {
+                for &au in &prob.allowed_units[t] {
+                    if au == bu {
+                        continue;
+                    }
+                    if prob.max_let_hom > 0 && best_used[au] >= prob.max_let_hom {
+                        continue;
+                    }
+                    work_key[t] = au;
+                    let de = e0 - eval_key(&mut trial, &work_key);
+                    if best_flip.map_or(true, |(bd, _)| de < bd) {
+                        best_flip = Some((de, au));
+                    }
+                }
+                work_key[t] = bu;
+
+                for t2 in 0..prob.types.len() {
+                    if t2 == t || prob.locked_unit[t2].is_some() {
+                        continue;
+                    }
+                    let bu2 = real.best_key[t2];
+                    if bu2 == bu {
+                        continue;
+                    }
+                    if !prob.allowed_units[t].contains(&bu2)
+                        || !prob.allowed_units[t2].contains(&bu)
+                    {
+                        continue;
+                    }
+                    work_key[t] = bu2;
+                    work_key[t2] = bu;
+                    let de = e0 - eval_key(&mut trial, &work_key);
+                    work_key[t] = bu;
+                    work_key[t2] = bu2;
+                    if best_swap.map_or(true, |(bd, _)| de < bd) {
+                        best_swap = Some((de, t2));
+                    }
+                }
+            }
+
+            let flip_de_s = best_flip
+                .map(|(de, _)| format!("{:.3}", de))
+                .unwrap_or_else(|| "-".to_string());
+            let flip_u_s = best_flip
+                .map(|(_, au)| prob.units[au].text.as_str())
+                .unwrap_or("-");
+            let swap_de_s = best_swap
+                .map(|(de, _)| format!("{:.3}", de))
+                .unwrap_or_else(|| "-".to_string());
+            let swap_t_s = best_swap
+                .map(|(_, t2)| prob.types[t2].as_str())
+                .unwrap_or("-");
+
+            let de_min = match (best_flip, best_swap) {
+                (Some((df, _)), Some((ds, _))) => Some(df.min(ds)),
+                (Some((df, _)), None) => Some(df),
+                (None, Some((ds, _))) => Some(ds),
+                (None, None) => None,
+            };
+            let status = if prob.locked_unit[t].is_some() {
+                "LOCKED"
+            } else if win_verdict != "ACEITE" {
+                "INCONCLUSIVO"
+            } else if bu == u1 && p1 >= 0.999 && de_min.map_or(false, |d| d >= 5.0) {
+                "FIAVEL"
+            } else {
+                "INCERTO"
+            };
+
             let _ = writeln!(
                 out,
-                "{}\t{}\t{}\t{:.4}\t{}\t{:.4}\t{}\t{:.4}",
+                "{}\t{}\t{}\t{:.4}\t{}\t{:.4}\t{}\t{:.4}\t{}\t{}\t{}\t{}\t{}\t{}",
                 prob.types[t],
                 prob.type_cnt[t],
                 prob.units[u1].text,
@@ -1369,7 +1784,13 @@ pub fn run_solve(
                 if p2 > 0.0 { &prob.units[u2].text } else { "-" },
                 p2,
                 if p3 > 0.0 { &prob.units[u3].text } else { "-" },
-                p3
+                p3,
+                prob.units[bu].text,
+                flip_de_s,
+                flip_u_s,
+                swap_de_s,
+                swap_t_s,
+                status
             );
         }
         fs::write(pp, out).map_err(|e| format!("Failed to write {:?}: {}", pp, e))?;
